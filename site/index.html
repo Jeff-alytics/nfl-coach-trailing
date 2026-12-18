@@ -634,12 +634,146 @@ function render(){
  syncLink();
  draw();
 }
+const labelMeasure=document.createElement('canvas').getContext('2d');
+function placeLabels(ends,strokes,left,top,right,bottom,save){
+ if(!ends.length)return [];
+ const width=right-left,height=bottom-top;
+ const dense=width<425&&ends.length>8;
+ const font=save?16:dense?10:width<490?11:width<820?12:13;
+ const compact=width<460&&ends.length>2||width<650&&ends.length>9;
+ const names=ends.map(e=>e.name.slice(e.name.indexOf(' ')+1));
+ labelMeasure.font='700 '+font+'px Inter,Segoe UI,Arial,sans-serif';
+ const measure=s=>Math.ceil(labelMeasure.measureText(s).width)+3;
+ const items=ends.map((e,i)=>{
+  const last=names[i];
+  const short=names.indexOf(last)===names.lastIndexOf(last)?last:e.name[0]+'. '+last;
+  const suffix=' '+pct(e.value);
+  let text=(compact?short:e.name)+suffix;
+  if(measure(text)>width-22)text=short+suffix;
+  return {e,text,w:measure(text),font};
+ });
+ // Count highlighted line segments under each candidate using a coarse occupancy grid.
+ const k=4,cols=Math.ceil(width/k)+3,rows=Math.ceil(height/k)+3;
+ const cells=new Int32Array(cols*rows);
+ for(const [a,b,c,d] of strokes){
+  const count=Math.ceil(Math.max(Math.abs(c-a),Math.abs(d-b))/k)||1;
+  for(let t=0;t<=count;t++){
+   const i=Math.floor((a+(c-a)*t/count-left)/k)+1,j=Math.floor((b+(d-b)*t/count-top)/k)+1;
+   if(i>0&&i<cols&&j>0&&j<rows)cells[j*cols+i]=1;
+  }
+ }
+ for(let j=1;j<rows;j++)for(let i=1;i<cols;i++){
+  const at=j*cols+i;
+  cells[at]+=cells[at-1]+cells[at-cols]-cells[at-cols-1];
+ }
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ function ink(l,t,r,b){
+  const i=Math.floor((l-left)/k),j=Math.floor((t-top)/k)*cols;
+  const u=Math.ceil((r-left)/k),v=Math.ceil((b-top)/k)*cols;
+  return cells[v+u]-cells[v+i]-cells[j+u]+cells[j+i];
+ }
+ const turn=(a,b,c,d,x,y)=>(c-a)*(y-b)-(d-b)*(x-a);
+ function crosses(p,q){
+  const {X:a,Y:b}=p.e,{X:c,Y:d}=q.e;
+  return turn(a,b,p.ax,p.ay,c,d)*turn(a,b,p.ax,p.ay,q.ax,q.ay)<0&&
+    turn(c,d,q.ax,q.ay,a,b)*turn(c,d,q.ax,q.ay,p.ax,p.ay)<0;
+ }
+ function cuts(p,box){
+  const {X,Y}=p.e;
+  if(Math.max(X,p.ax)<box.l||Math.min(X,p.ax)>box.r||Math.max(Y,p.ay)<box.t||Math.min(Y,p.ay)>box.b)return false;
+  const a=turn(X,Y,p.ax,p.ay,box.l,box.t),b=turn(X,Y,p.ax,p.ay,box.r,box.b);
+  return a*b<=0||turn(X,Y,p.ax,p.ay,box.l,box.b)*turn(X,Y,p.ax,p.ay,box.r,box.t)<=0;
+ }
+ const h=font+(dense?5:8),pad=save?6:4,reach=save?21:dense?10:15;
+ const middle=ends.reduce((n,e)=>n+e.Y,0)/ends.length;
+ items.sort((a,b)=>Math.abs(b.e.Y-middle)-Math.abs(a.e.Y-middle)||a.e.name.localeCompare(b.e.name));
+ for(const item of items){
+  const {e,w}=item,{X,Y}=e,options=[];
+  const add=(x,y,cost)=>{
+   const l=clamp(x,left+1,right-w-2*pad-1),r=l+w+2*pad;
+   const t=clamp(y-h/2,top+1,bottom-h-1),b=t+h;
+   const ax=clamp(X,l,r),ay=clamp(Y,t,b);
+   const dist=Math.hypot(ax-X,ay-Y);
+   if(dist<6)return;
+   let score=cost+dist+.4*Math.abs(ay-Y)+ink(l,t,r,b)*(dense?3:7);
+   for(const other of ends)if(other.X>=l-5&&other.X<=r+5&&other.Y>=t-5&&other.Y<=b+5)score+=900;
+   options.push({e,l,r,t,b,ax,ay,score,text:item.text,font});
+  };
+  for(let i=0;i<=Math.ceil(height/h);i++)for(const s of i?[-1,1]:[1]){
+   const y=Y+s*i*(h+1);
+   if(i&&Math.abs(y-clamp(y,top,bottom))>h)continue;
+   add(X+reach,y,0);add(X-w-2*pad-reach,y,7);
+   if(i){
+    add(X-w/2-pad,y,7);add(X-10,y,6);add(X-w-2*pad+10,y,9);
+   }
+  }
+  for(let cy=top+h/2+1;cy<=bottom;cy+=h+1){
+   add(left+1,cy,35);add(right-w-2*pad-1,cy,35);
+  }
+  item.options=options.sort((a,b)=>a.score-b.score);
+ }
+ // Fit the outer labels first, then revisit placements with all neighbors present.
+ const placed=new Map();
+ for(let round=0;round<3;round++)for(const item of items){
+  placed.delete(item);
+  let best=null,min=Infinity;
+  for(const opt of item.options){
+   if(opt.score>=min)break;
+   let score=opt.score;
+   for(const q of placed.values()){
+    if(opt.l<q.r&&opt.r>q.l&&opt.t<q.b&&opt.b>q.t){score=Infinity;break}
+    if(cuts(opt,q)||cuts(q,opt))score+=110;
+    if(crosses(opt,q))score+=65;
+    if(score>=min)break;
+   }
+   if(score<min){min=score;best=opt}
+  }
+  if(best)placed.set(item,best);
+ }
+ return [...placed.values()];
+}
+function edgeLabels(ends,right,top,bottom,save){
+ const font=save?16:12, gap=font+7;
+ const placed=ends.slice().sort((a,b)=>a.Y-b.Y).map(e=>({e,text:e.name+' '+pct(e.value),font}));
+ let next=top+gap/2;
+ for(const tag of placed){
+  tag.ay=Math.max(next,tag.e.Y);
+  next=tag.ay+gap;
+ }
+ next=bottom-gap/2;
+ for(const tag of placed.reverse()){
+  tag.ay=Math.min(next,tag.ay);
+  next=tag.ay-gap;
+  tag.ax=right+16;
+  tag.l=tag.r=tag.ax+5;
+  tag.t=tag.b=tag.ay;
+  tag.anchor='start';
+ }
+ return placed;
+}
 function graphic(W,H,save){
  const legend=save&&!!teamCode&&shown.some(c=>chosen.includes(c.name));
- const small=W<710,L=small?44:77,R=legend?408:small?13:28,T=save?160:small?42:32,B=H-(save?110:64),PW=W-L-R,PH=B-T;
+ const small=W<710,L=small?44:77,T=save?160:small?42:32,B=H-(save?110:64),PH=B-T;
  const biggest=Math.max(...shown.map(c=>c.total/60));
  const xmin=zoom?.[0]??0, xmax=zoom?.[1]??Math.ceil(biggest/niceStep(biggest/12))*niceStep(biggest/12);
- const span=xmax-xmin,step=niceStep(span/Math.max(2,Math.min(12,Math.floor(PW/78))));
+ const span=xmax-xmin;
+ // Reserve space for a fan of labels when zoom clips several lines together.
+ const edge=new Set();
+ let extra=0;
+ if(zoom&&W>=650){
+  const size=save?16:12;
+  labelMeasure.font='700 '+size+'px Inter,Segoe UI,Arial,sans-serif';
+  for(const c of shown){
+   if(!swatches.has(c.name))continue;
+   const p=c.points.findLast(q=>q.x<=xmax&&q.x>=xmin);
+   if(!p||p.x<xmax-span*.10)continue;
+   edge.add(c.name);
+   extra=Math.max(extra,Math.ceil(labelMeasure.measureText(c.name+' '+pct(p.y)).width)+16);
+  }
+  if(edge.size<4||edge.size*(size+7)>PH||extra>W*.33){edge.clear();extra=0}
+ }
+ const R=(legend?408:small?13:28)+extra,PW=W-L-R;
+ const step=niceStep(span/Math.max(2,Math.min(12,Math.floor(PW/78))));
  if(!save){
   axis={xmin,xmax,L,T,B,PW};
   if(!['from','to'].includes(document.activeElement.id))syncBounds();
@@ -667,7 +801,7 @@ function graphic(W,H,save){
  label(L+PW/2,B+49,'Minutes coached since 2000',small?12:save?16:13,ink,650,'middle');
  if(!small)label(0,0,'Game time trailing',save?16:13,ink,650,'middle','transform="translate(18 '+(T+PH/2)+') rotate(-90)"');
  else label(L,T-16,'Game time trailing',12,ink,650);
- let ends=[],pts=[];
+ let ends=[],pts=[],strokes=[];
  svg+='<defs><clipPath id="windowClip"><rect x="'+L+'" y="'+(T-5)+'" width="'+PW+'" height="'+(PH+10)+'"/></clipPath></defs>';
  const highlighted=shown.some(c=>chosen.includes(c.name)&&c.points.at(-1).x>=xmin&&c.points[0].x<=xmax);
 
@@ -694,6 +828,12 @@ function graphic(W,H,save){
   const start=Math.max(0,c.points.findIndex(p=>p.x>=xmin)-1);
   for(let j=start;j<c.points.length;j++){
    const p=c.points[j],X=x(p.x),Y=y(p.y);
+   if(hi&&j>start){
+    const prev=c.points[j-1],a=x(prev.x),b=y(prev.y);
+    const left=Math.max(L,a),right=Math.min(L+PW,X);
+    const at=u=>b+(Y-b)*(u-a)/(X-a);
+    if(right>=left&&X>a)strokes.push([left,at(left),right,at(right)]);
+   }
    path+=(path?'L':'M')+X.toFixed(2)+' '+Y.toFixed(2);
    if(p.x>xmax)break;
    if(!save&&p.x>=xmin)pts.push({X,Y,c,p,hi});
@@ -702,7 +842,7 @@ function graphic(W,H,save){
   if(!save)traces.set(c.name,path);
   if(!arr.length)continue;
   const p=arr.at(-1),X=x(p.x),Y=y(p.y);
-  if(hi||arr.length===1)svg+='<circle cx="'+X+'" cy="'+Y+'" r="'+(hi?4.5:2)+'" fill="'+col+'" stroke="'+paper+'" stroke-width="1"/>';
+  if(!hi&&arr.length===1)svg+='<circle cx="'+X+'" cy="'+Y+'" r="2" fill="'+col+'" stroke="'+paper+'" stroke-width="1"/>';
   if(hi)ends.push({X,Y,p,col,name:c.name,games:c.points.length,value:p.y,selected:true});
  }
  if(!save){
@@ -711,7 +851,7 @@ function graphic(W,H,save){
   $('zoomHint').textContent=!pts.length?'No game endpoints in this range. Widen the range to see game details.':missing.length?'No game endpoints in this range for '+missing.join(', ')+'.':'';
  }
  if(legend){
-  const start=W-R+23,fs=save?18:14,gap=Math.min(save?38:32,(PH-36)/Math.max(1,ends.length));
+  const start=W-R+extra+23,fs=save?18:14,gap=Math.min(save?38:32,(PH-36)/Math.max(1,ends.length));
   const header=T+14;
   label(start,header,'HEAD COACH',save?14:11,muted,700);
   label(W-119,header,'GAMES',14,muted,700,'end');
@@ -724,27 +864,21 @@ function graphic(W,H,save){
    label(W-119,row,String(e.games),fs,muted,550,'end');
    label(W-26,row,pct(e.p.y),fs,e.col,700,'end');
   });
- }else if(save||(!teamCode&&!small)){
-  const boxes=[],font=save?18:W<1000?12:14;
-  for(const e of ends.sort((a,b)=>a.Y-b.Y)){
-   const s=e.name+'  '+pct(e.p.y),width=s.length*font*.55+12;
-   const right=e.X+width+32<W-R;
-   const dx=right?1:-1;
-   const xx=e.X+dx*22;
-   const l=right?xx:xx-width;
-   const base=e.Y+font*.32;
-   let yy=base;
-   const nearby=boxes.filter(b=>l<b.r&&l+width>b.l);
-   for(const b of nearby)yy=Math.max(yy,b.y+font+8);
-   yy=Math.max(T+10,Math.min(B-8,yy));
-   if(nearby.some(b=>Math.abs(yy-b.y)<font+7)){
-    yy=Math.min(B-8,base);
-    while(nearby.some(b=>Math.abs(yy-b.y)<font+7))yy-=font+8;
-   }
-   boxes.push({l,r:l+width,y:yy});
-   line(e.X,e.Y,e.X+dx*17,yy-4,e.col,1.15);
-   label(xx,yy,s,font,e.col,700,right?'start':'end','stroke="'+paper+'" stroke-width="5" paint-order="stroke" stroke-linejoin="round"');
+ }
+ const tags=placeLabels(ends.filter(e=>!edge.has(e.name)),strokes,L,T,L+PW,B,save);
+ if(edge.size)tags.push(...edgeLabels(ends.filter(e=>edge.has(e.name)),L+PW,T,B,save));
+ if(ends.length){
+  svg+='<g id="coachLabels">';
+  for(const {e,ax,ay} of tags){
+   line(e.X,e.Y,ax,ay,'white',3);
+   line(e.X,e.Y,ax,ay,e.col,save?1.6:1.2);
   }
+  for(const e of ends)svg+='<circle cx="'+e.X+'" cy="'+e.Y+'" r="'+(small?3.5:4.5)+'" fill="'+e.col+'" stroke="white" stroke-width="1.3"/>';
+  for(const {e,l,r,t,b,text,font,anchor} of tags){
+   const idx=chosen.indexOf(e.name);
+   label((l+r)/2,(t+b)/2+font*.34,text,font,e.col,700,anchor||'middle','data-coach="'+idx+'" stroke="white" stroke-width="'+(save?6:4)+'" paint-order="stroke" stroke-linejoin="round"');
+  }
+  svg+='</g>';
  }
  return svg+'</svg>'
 }
@@ -803,7 +937,8 @@ function spotlight(name){
  btn?.classList.add('focused');
  const svg=$('plot').querySelector('svg');
  const col=swatches.get(name)||'#008875';
- svg.insertAdjacentHTML('beforeend','<g id="trace" clip-path="url(#windowClip)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="white" stroke-opacity=".9" stroke-width="6.5" d="'+path+'"/><path stroke="'+col+'" stroke-width="3.5" d="'+path+'"/></g>');
+ const tags=svg.querySelector('#coachLabels');
+  (tags||svg).insertAdjacentHTML(tags?'beforebegin':'beforeend','<g id="trace" clip-path="url(#windowClip)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="white" stroke-opacity=".9" stroke-width="6.5" d="'+path+'"/><path stroke="'+col+'" stroke-width="3.5" d="'+path+'"/></g>');
 }
 for(const evt of ['pointerover','focusin'])$('chips').addEventListener(evt,e=>spotlight(e.target.closest('button')?.dataset.name||null));
 for(const evt of ['pointerleave','focusout'])$('chips').addEventListener(evt,()=>spotlight(null));
@@ -923,6 +1058,8 @@ for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>
  if(!$('panel').hidden&&!$('picker').contains(e.target))closePicker();
 });
 function nearest(e){
+ const i=e.target.getAttribute?.('data-coach');
+ if(i!=null)return hoverPoints.findLast(q=>q.c.name===chosen[Number(i)]);
  const box=$('plot').getBoundingClientRect(),a=e.clientX-box.left,b=e.clientY-box.top;
  let best=null,dist=24*24;
  for(const q of hoverPoints){const d=(a-q.X)**2+(b-q.Y)**2-(q.hi?24:0);if(d<dist){best=q;dist=d}}
