@@ -1,0 +1,569 @@
+[
+ [
+  "2026-12-19",
+  15,
+  "SEA",
+  "PHI",
+  "Mike Macdonald",
+  "Nick Sirianni",
+  "401873125"
+ ],
+ [
+  "2026-12-19",
+  15,
+  "CHI",
+  "BUF",
+  "Ben Johnson",
+  "Joe Brady",
+  "401873126"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "CIN",
+  "CAR",
+  "Zac Taylor",
+  "Dave Canales",
+  "401873129"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "MIA",
+  "GB",
+  "Jeff Hafley",
+  "Matt LaFleur",
+  "401873133"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "JAX",
+  "HOU",
+  "Liam Coen",
+  "DeMeco Ryans",
+  "401873132"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "CLE",
+  "NYG",
+  "Todd Monken",
+  "John Harbaugh",
+  "401873130"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "BAL",
+  "PIT",
+  "Jesse Minter",
+  "Mike McCarthy",
+  "401873128"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "NO",
+  "TB",
+  "Kellen Moore",
+  "Todd Bowles",
+  "401873134"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "IND",
+  "TEN",
+  "Shane Steichen",
+  "Robert Saleh",
+  "401873131"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "ATL",
+  "WAS",
+  "Kevin Stefanski",
+  "Dan Quinn",
+  "401873127"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "NYJ",
+  "ARI",
+  "Aaron Glenn",
+  "Mike LaFleur",
+  "401873135"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "DAL",
+  "LA",
+  "Brian Schottenheimer",
+  "Sean McVay",
+  "401873136"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "DEN",
+  "LV",
+  "Sean Payton",
+  "Klint Kubiak",
+  "401873137"
+ ],
+ [
+  "2026-12-20",
+  15,
+  "DET",
+  "MIN",
+  "Dan Campbell",
+  "Kevin O'Connell",
+  "401873138"
+ ],
+ [
+  "2026-12-21",
+  15,
+  "NE",
+  "KC",
+  "Mike Vrabel",
+  "Andy Reid",
+  "401873139"
+ ],
+ [
+  "2026-12-24",
+  16,
+  "HOU",
+  "PHI",
+  "DeMeco Ryans",
+  "Nick Sirianni",
+  "401873140"
+ ],
+ [
+  "2026-12-25",
+  16,
+  "GB",
+  "CHI",
+  "Matt LaFleur",
+  "Ben Johnson",
+  "401873141"
+ ],
+ [
+  "2026-12-25",
+  16,
+  "BUF",
+  "DEN",
+  "Joe Brady",
+  "Sean Payton",
+  "401873142"
+ ],
+ [
+  "2026-12-25",
+  16,
+  "LA",
+  "SEA",
+  "Sean McVay",
+  "Mike Macdonald",
+  "401873143"
+ ],
+ [
+  "2026-12-26",
+  16,
+  "CIN",
+  "IND",
+  "Zac Taylor",
+  "Shane Steichen",
+  "401873145"
+ ],
+ [
+  "2026-12-26",
+  16,
+  "WAS",
+  "MIN",
+  "Dan Quinn",
+  "Kevin O'Connell",
+  "401873147"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "TB",
+  "ATL",
+  "Todd Bowles",
+  "Kevin Stefanski",
+  "401873146"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "CLE",
+  "BAL",
+  "Todd Monken",
+  "Jesse Minter",
+  "401873149"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "LAC",
+  "MIA",
+  "Jim Harbaugh",
+  "Jeff Hafley",
+  "401873150"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "ARI",
+  "NO",
+  "Mike LaFleur",
+  "Kellen Moore",
+  "401873148"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "NE",
+  "NYJ",
+  "Mike Vrabel",
+  "Aaron Glenn",
+  "401873151"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "CAR",
+  "PIT",
+  "Dave Canales",
+  "Mike McCarthy",
+  "401873144"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "TEN",
+  "LV",
+  "Robert Saleh",
+  "Klint Kubiak",
+  "401873152"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "SF",
+  "KC",
+  "Kyle Shanahan",
+  "Andy Reid",
+  "401873153"
+ ],
+ [
+  "2026-12-27",
+  16,
+  "JAX",
+  "DAL",
+  "Liam Coen",
+  "Brian Schottenheimer",
+  "401873154"
+ ],
+ [
+  "2026-12-28",
+  16,
+  "NYG",
+  "DET",
+  "John Harbaugh",
+  "Dan Campbell",
+  "401873155"
+ ],
+ [
+  "2026-12-31",
+  17,
+  "BAL",
+  "CIN",
+  "Jesse Minter",
+  "Zac Taylor",
+  "401873156"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "NO",
+  "ATL",
+  "Kellen Moore",
+  "Kevin Stefanski",
+  "401873164"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "SEA",
+  "CAR",
+  "Mike Macdonald",
+  "Dave Canales",
+  "401873167"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "IND",
+  "CLE",
+  "Shane Steichen",
+  "Todd Monken",
+  "401873162"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "NYG",
+  "DAL",
+  "John Harbaugh",
+  "Brian Schottenheimer",
+  "401873165"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "WAS",
+  "JAX",
+  "Dan Quinn",
+  "Liam Coen",
+  "401873160"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "KC",
+  "LAC",
+  "Andy Reid",
+  "Jim Harbaugh",
+  "401873158"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "BUF",
+  "MIA",
+  "Joe Brady",
+  "Jeff Hafley",
+  "401873161"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "DEN",
+  "NE",
+  "Sean Payton",
+  "Mike Vrabel",
+  "401873157"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "MIN",
+  "NYJ",
+  "Kevin O'Connell",
+  "Aaron Glenn",
+  "401873163"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "LA",
+  "TB",
+  "Sean McVay",
+  "Todd Bowles",
+  "401873159"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "PIT",
+  "TEN",
+  "Mike McCarthy",
+  "Robert Saleh",
+  "401873166"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "LV",
+  "ARI",
+  "Klint Kubiak",
+  "Mike LaFleur",
+  "401873168"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "DET",
+  "CHI",
+  "Dan Campbell",
+  "Ben Johnson",
+  "401873169"
+ ],
+ [
+  "2027-01-03",
+  17,
+  "PHI",
+  "SF",
+  "Nick Sirianni",
+  "Kyle Shanahan",
+  "401873170"
+ ],
+ [
+  "2027-01-04",
+  17,
+  "HOU",
+  "GB",
+  "DeMeco Ryans",
+  "Matt LaFleur",
+  "401873171"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "SF",
+  "ARI",
+  "Kyle Shanahan",
+  "Mike LaFleur",
+  "401873184"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "PIT",
+  "BAL",
+  "Mike McCarthy",
+  "Jesse Minter",
+  "401873183"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "NYJ",
+  "BUF",
+  "Aaron Glenn",
+  "Joe Brady",
+  "401873181"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "ATL",
+  "CAR",
+  "Kevin Stefanski",
+  "Dave Canales",
+  "401873172"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "CLE",
+  "CIN",
+  "Todd Monken",
+  "Zac Taylor",
+  "401873174"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "LAC",
+  "DEN",
+  "Jim Harbaugh",
+  "Sean Payton",
+  "401873179"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "DET",
+  "GB",
+  "Dan Campbell",
+  "Matt LaFleur",
+  "401873176"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "TEN",
+  "HOU",
+  "Robert Saleh",
+  "DeMeco Ryans",
+  "401873187"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "JAX",
+  "IND",
+  "Liam Coen",
+  "Shane Steichen",
+  "401873177"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "LV",
+  "KC",
+  "Klint Kubiak",
+  "Andy Reid",
+  "401873178"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "SEA",
+  "LA",
+  "Mike Macdonald",
+  "Sean McVay",
+  "401873185"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "CHI",
+  "MIN",
+  "Ben Johnson",
+  "Kevin O'Connell",
+  "401873173"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "MIA",
+  "NE",
+  "Jeff Hafley",
+  "Mike Vrabel",
+  "401873180"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "TB",
+  "NO",
+  "Todd Bowles",
+  "Kellen Moore",
+  "401873186"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "PHI",
+  "NYG",
+  "Nick Sirianni",
+  "John Harbaugh",
+  "401873182"
+ ],
+ [
+  "2027-01-10",
+  18,
+  "DAL",
+  "WAS",
+  "Brian Schottenheimer",
+  "Dan Quinn",
+  "401873175"
+ ]
+]

@@ -1,0 +1,65 @@
+name: Update chart
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 0-5,16-23 * 1,12 0,1,2,4,5,6'
+    - cron: '37 10 * 1,12 *'
+permissions:
+  contents: read
+concurrency:
+  group: live-chart
+  cancel-in-progress: false
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.state.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the remaining 2026 regular season
+        run: |
+          if [ "$(date -u +%Y%m%d)" -le 20270115 ]; then
+            node update.cjs
+          fi
+      - name: Reconcile with nflverse
+        if: github.event.schedule == '37 10 * 1,12 *' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "$(date -u +%Y%m%d)" -le 20270115 ]; then
+            python3 reconcile.py
+          fi
+        continue-on-error: true
+      - id: state
+        name: Save changed results
+        run: |
+          if ! git diff --quiet -- site/live.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add site/live.json
+            git commit -m 'Refresh NFL game-clock totals'
+            git push
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.state.outputs.publish == 'true'
+        with:
+          path: site
+  publish:
+    needs: chart
+    if: needs.chart.outputs.publish == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
