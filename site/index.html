@@ -2,8 +2,8 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time spent trailing | NFL head coaches</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#122f3c;background:#faf9f4;font:15px "Segoe UI",Arial,sans-serif}main{max-width:1680px;margin:auto;padding:24px 3.6vw 30px}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #b8c5c6;border-radius:6px;padding:8px 12px;min-height:38px}button,select{cursor:pointer}button:hover,select:hover{background:#e5eeeb}button:disabled{opacity:.5}button[aria-pressed=true],#png{background:#153d48;color:white;border-color:#153d48}#png:hover{background:#215461}nav,.row,.tools,.choices,.actions,.bottom{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav,.row,.bottom{justify-content:space-between}nav{padding-bottom:15px;border-bottom:1px solid #ced6d4}.brand{font-weight:750;letter-spacing:1.6px;font-size:13px;display:flex;align-items:center;gap:10px}.brand svg{width:32px}h1{font-size:clamp(28px,3.3vw,54px);margin:0;line-height:1.13;letter-spacing:-.035em}h1+p{margin:9px 0 0;color:#53676e;font-size:clamp(15px,1.3vw,21px)}.row{margin:24px 0 19px}.tools{justify-content:space-between;padding-bottom:4px}.actions{font-size:14px}.series{margin:14px 0 3px;display:flex;flex-wrap:wrap;gap:8px}.series button{font-size:13px;font-weight:600;min-height:30px;border-radius:16px;background:#ffffff7a;border-color:#d0d7d5;padding:4px 10px;display:flex;align-items:center;gap:6px}.series b{font-weight:400;color:#556971}.series i{width:10px;height:10px;border-radius:50%}#status{font-size:13px;color:#446069;display:flex;align-items:center;gap:8px}#status:before{content:"";width:8px;height:8px;border-radius:50%;background:#18806d}#status.warn:before{background:#c25919}.bottom{padding:13px 0;border-top:1px solid #ccd3d1;font-size:13px;color:#52666e}a{color:inherit}#plot{position:relative}#plot svg{display:block;overflow:visible;width:100%}#tip{pointer-events:none;position:absolute;background:#122f3c;color:#fff;border-radius:7px;box-shadow:0 4px 16px #142d3c26;font-size:13px;line-height:1.6;padding:10px 13px;min-width:190px}#tip strong{font-size:16px}#search{width:196px;background:#fffefa}#cutoff{font-size:14px;color:#49616a}.tiny{font-size:14px}#msg{color:#995012;font-size:14px}#msg:not(:empty){margin-top:10px}
-@media(max-width:820px){main{padding:15px}.row{margin:16px 0}nav{gap:12px}.series{gap:5px}.series button{font-size:12px}.choices{gap:6px}.actions{gap:6px}#search{font-size:16px;width:165px}.bottom{gap:10px}#status{order:2;width:100%}.tools{gap:10px}}
+*{box-sizing:border-box}body{margin:0;color:#122f3c;background:#faf9f4;font:15px "Segoe UI",Arial,sans-serif}main{max-width:1680px;margin:auto;padding:24px 3.6vw 30px}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #b8c5c6;border-radius:6px;padding:8px 12px;min-height:38px}button,select{cursor:pointer}button:hover,select:hover{background:#e5eeeb}button:disabled{opacity:.5}button[aria-pressed=true],#png{background:#153d48;color:white;border-color:#153d48}#png:hover{background:#215461}nav,.row,.tools,.choices,.actions,.bottom{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav,.row,.bottom{justify-content:space-between}nav{padding-bottom:15px;border-bottom:1px solid #ced6d4}.brand{font-weight:750;letter-spacing:1.6px;font-size:13px;display:flex;align-items:center;gap:10px}.brand svg{width:32px}h1{font-size:clamp(28px,3.3vw,54px);margin:0;line-height:1.13;letter-spacing:-.035em}h1+p{margin:9px 0 0;color:#53676e;font-size:clamp(15px,1.3vw,21px)}.row{margin:24px 0 19px}.tools{justify-content:space-between;padding-bottom:4px}.actions{font-size:14px}#status{font-size:13px;color:#446069;display:flex;align-items:center;gap:8px}#status:before{content:"";width:8px;height:8px;border-radius:50%;background:#18806d}#status.warn:before{background:#c25919}.bottom{padding:13px 0;border-top:1px solid #ccd3d1;font-size:13px;color:#52666e}a{color:inherit}#plot{position:relative}#plot svg{display:block;overflow:visible;width:100%}#tip{pointer-events:none;position:absolute;background:#122f3c;color:#fff;border-radius:7px;box-shadow:0 4px 16px #142d3c26;font-size:13px;line-height:1.6;padding:10px 13px;min-width:190px}#tip strong{font-size:16px}#search{width:196px;background:#fffefa}#cutoff{font-size:14px;color:#49616a}.tiny{font-size:14px}#msg{color:#995012;font-size:14px}#msg:not(:empty){margin-top:10px}
+@media(max-width:820px){main{padding:15px}.row{margin:16px 0}nav{gap:12px}.choices{gap:6px}.actions{gap:6px}#search{font-size:16px;width:165px}.bottom{gap:10px}#status{order:2;width:100%}.tools{gap:10px}}
 #picker{position:relative}
 #pick{display:flex;gap:10px;align-items:center;background:#fffefa;font-weight:600}
 #pick[aria-expanded=true]{border-color:#153d48;box-shadow:0 0 0 1px #153d48}
@@ -29,7 +29,7 @@
 #zoom label{font-weight:600}#plot{touch-action:pan-y pinch-zoom;user-select:none;cursor:crosshair}
 #brush{position:absolute;pointer-events:none;background:#1b778425;border-inline:2px solid #146679}
 #brushText{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#153d48;color:#fff;padding:5px 10px;white-space:nowrap;font-size:13px;border-radius:4px}
-#chips:empty{display:none}#zoomHint{font-size:13px;color:#51666f;margin:10px 0 0}
+#zoomHint{font-size:13px;color:#51666f;margin:10px 0 0}
 #zoomHint:empty{display:none}
 @media(max-width:710px){#zoom{gap:5px}#zoom input{font-size:16px;width:73px}#zoom button{padding:7px 9px}#zoom label{font-size:13px}#pick,#scope{font-size:14px;padding-inline:9px}}
 @media(max-width:375px){#zoom label{width:100%}}
@@ -38,24 +38,105 @@
 @media(max-width:460px){.actions button{font-size:13px;padding-inline:8px}#copyPNG{min-width:81px}}
 #team{font-weight:600;background:#fffefa;max-width:100%}
 #view{display:flex;align-items:center;gap:0}
-#view[hidden]{display:none}
 #view button{font-size:14px;padding-inline:11px;border-radius:6px 0 0 6px}
 #view button+button{border-radius:0 6px 6px 0;margin-left:-1px}
-#teamBar{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-#teamBar:not(:has(#view[hidden])){width:100%;margin-bottom:4px}
-#showTeam{font-size:14px}
-#picker{z-index:6}
-@media(max-width:820px){#teamBar{width:100%}#team{width:100%;font-size:16px}#teamBar{gap:6px}#view button{font-size:13px;padding-inline:9px}#showTeam{font-size:13px}}
+#view button:disabled{cursor:default;opacity:1;color:#718086;background:transparent}
+#view button[aria-pressed=true]:disabled{color:#354f58;background:#e5ebe9;border-color:#b8c5c6}
+#teamBar{display:flex;align-items:center;gap:9px}
+#picker{z-index:6}#pickCount{min-width:27px;text-align:center}
 #copyLink{min-width:88px}#copyLink.copied{background:#e5f3eb;color:#145847;border-color:#78ae91}
 #shareUrl{width:100%;margin-top:12px;background:white;font-size:14px}
 @media(max-width:460px){#copyLink{min-width:0}.actions{gap:5px}.actions button{padding-inline:6px}}
+html{scrollbar-gutter:stable;overflow-anchor:none}
+#chartArea{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:12px}
+#rank{position:relative;min-width:0}
+#legend{position:absolute;inset:34px 0 55px;display:flex;flex-direction:column}
+#rankHead{display:flex;justify-content:space-between;align-items:center;color:#546c75;font-weight:700;letter-spacing:1px;font-size:11px;padding:0 7px 10px;border-bottom:1px solid #cbd4d3}
+#chips{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b5c4c6 transparent;margin-top:4px;overscroll-behavior:contain}
+#chips button{display:grid;width:100%;grid-template-columns:14px 1fr max-content;align-items:center;gap:8px;border:none;text-align:left;padding:5px 7px;min-height:32px;background:transparent;color:#243f4b;font-size:14px;font-weight:500}
+#chips button:hover,#chips button:focus-visible{background:#e5eeeb;outline-offset:-2px}
+#chips button[aria-pressed=true]{font-weight:600;color:#132f3c}
+#chips i{height:4px;border-radius:1px;background:var(--swatch)}
+#chips b{font-weight:600;color:var(--swatch);font-variant-numeric:tabular-nums}
+#chips button[aria-pressed=false] b{color:#566b74;font-weight:500}
+#chips button[aria-pressed=false] i{height:2px}
+#chips button:hover i{height:0;position:relative}
+#chips button:hover i:before{position:absolute;content:"+";top:-13px;left:2px;font:20px Arial;color:#254753}
+#chips button[aria-pressed=true]:hover i:before{content:"×"}
+#chips button.firstOther{border-top:1px solid #cbd4d3;border-radius:0;margin-top:5px;padding-top:10px}
+#showTeam{align-self:flex-start;border:none;text-decoration:underline;font-size:13px;margin-top:4px;padding:4px 7px;min-height:30px}
+#teamBar,#view,.choices,#zoom{flex-wrap:nowrap}
+#zoom{margin-left:auto}
+#plot{min-width:0}
+#zoomHint,#msg{max-width:100%}
+@media(min-width:1101px) and (max-width:1350px){
+ #team,#scope,#pick,#view button,#zoom button,#zoom input{font-size:13px;padding-inline:7px}
+ #pick{gap:5px}#zoom input{width:66px}#zoom,#teamBar,.choices,.tools{gap:5px}
+}
+@media(max-width:1100px){
+ .tools{display:grid;grid-template-columns:1fr auto;gap:9px}
+ #zoom{grid-column:1/-1;margin:0}
+ #panel{left:auto;right:0}
+ #chartArea{grid-template-columns:minmax(0,1fr) 230px;gap:6px}
+ #chips button{font-size:13px;gap:6px}
+ #view button,#team,#pick,#scope{font-size:13px;padding-inline:7px}
+ #pick{gap:5px}
+}
+@media(max-width:900px){
+ #chartArea{grid-template-columns:minmax(0,1fr)}
+ #rank{height:270px}
+ #legend{inset:2px 0 12px}
+ #chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));column-gap:12px;max-height:240px}
+ #chips button{min-height:38px;font-size:14px}
+ #chips button.firstOther{border:0;margin:0;padding-top:5px}
+ #chips button:hover i:before{display:none}
+ #chips button:hover i{height:4px}
+ #rankHead{padding-bottom:6px}
+ .row{display:grid;grid-template-columns:1fr}
+ #subtitle{line-height:1.35}
+ #panel{left:0;right:auto}
+}
+@media(max-width:780px){
+ .tools{display:flex;gap:8px}
+ #teamBar,.choices{width:100%;gap:7px}
+ #team,#scope{min-width:0;flex:1}
+ #teamBar,#view{flex-wrap:nowrap}
+ #pick,#scope,#view button,#team{font-size:14px;padding-inline:8px}
+ #panel{right:auto;left:0}
+ #zoom{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:690px){#subtitle{min-height:2.7em;font-size:14px}}
+@media(max-width:600px){
+ #teamBar,.choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #team,#scope,#pick,#view{width:100%;height:39px}
+ #pick{justify-content:space-between}
+ #view button{padding-inline:3px;white-space:nowrap;flex:1;height:39px;font-size:13px}
+ #team,#scope,#pick{font-size:13px;padding-inline:6px}
+ #team{font-weight:500}#pickCount{min-width:22px;font-size:12px;padding-inline:4px}
+ #view button:first-child{flex:1.12}
+ #panel{width:min(340px,100vw - 47px)}
+ #zoom label{font-size:13px}
+ #zoom{width:100%;justify-content:space-between}
+}
+@media(max-width:389px){
+ #pick,#team,#scope,#view button{font-size:12px}
+ #pick{gap:2px}#teamBar,.choices{gap:4px}
+ #teamBar{grid-template-columns:minmax(0,1fr) 158px}
+ #subtitle{font-size:14px;min-height:4.05em}
+ #zoom label{width:auto;font-size:12px}
+ #zoom button{font-size:12px;padding-inline:6px}
+ #zoom input{width:63px;font-size:14px}
+ #zoom{gap:3px}
+ .actions button{font-size:12px;padding-inline:5px}
+ #copyPNG{min-width:0}
+}
 </style>
 <main><nav><div class="brand"><svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="4" fill="#153d48"/><path d="M6 5v5m6-5v3m6-3v5m6-5v3m6-3v5M6 19v-5m6 5v-3m6 3v-5m6 5v-3m6 3v-5" stroke="#f8f8f4" stroke-width="1.6"/></svg>NFL HEAD COACHES</div><div class="actions"><span id="status" role="status">Loading updates…</span><button id="check">Refresh</button><button id="csv">CSV</button><button id="copyLink" aria-live="polite">Copy link</button><button id="copyPNG" aria-live="polite">Copy PNG</button><button id="png">Save chart</button></div></nav>
 <div class="row"><div><h1>Share of game time trailing</h1><p id="subtitle"></p></div><div id="cutoff"></div></div>
 <div class="tools">
 <div id="teamBar"><select id="team" aria-label="Team"><option value="">All teams</option></select>
-<div id="view" role="group" aria-label="Minutes to include" hidden><button id="tenure" aria-pressed="true">Team tenure</button><button id="career" aria-pressed="false">Full career</button></div>
-<button id="showTeam" hidden>Highlight all</button></div>
+<div id="view" role="group" aria-label="Minutes to include"><button id="tenure" aria-pressed="true">Team tenure</button><button id="career" aria-pressed="false">Full career</button></div>
+</div>
 <div class="choices"><div id="picker">
 <button id="pick" aria-expanded="false" aria-controls="panel">Select coaches <span id="pickCount">0</span><span aria-hidden="true">▾</span></button>
 <section id="panel" hidden aria-label="Choose highlights">
@@ -77,9 +158,15 @@
 <span aria-hidden="true">–</span><input id="to" aria-label="End minute" inputmode="numeric" autocomplete="off">
 <button id="applyZoom" type="submit">Zoom</button><button type="button" id="resetZoom" title="Show all minutes">Reset</button>
 </form></div>
-<input id="shareUrl" aria-label="Link to this chart" readonly hidden><div id="msg" role="status"></div><div class="series" id="chips"></div>
-<div id="zoomHint" role="status"></div>
+<input id="shareUrl" aria-label="Link to this chart" readonly hidden><div id="msg" role="status"></div>
+<div id="chartArea">
 <div id="plot"><div id="brush" hidden><span id="brushText"></span></div><div id="tip" hidden></div></div>
+<aside id="rank" aria-label="Coach percentages">
+<div id="legend"><div id="rankHead"><span>HEAD COACH</span><span>TRAILING</span></div>
+<div id="chips"></div>
+<button id="showTeam" hidden>Highlight all</button></div>
+</aside></div>
+<div id="msgArea"><div id="zoomHint" role="status"></div></div>
 <div class="bottom"><span id="source">Data from <a href="https://nflverse.nflverse.com/" target="_blank" rel="noopener noreferrer">nflverse</a>, graphic by Jeff Asher</span><span>Drag across the chart to zoom. Click a line to highlight it.</span></div>
 </main>
 <script src="history.js"></script>
@@ -177,9 +264,9 @@ function setTeamSeries(){
   const opt=$('scope').querySelector('option[value="'+year+'"]');
   opt.disabled=!series.some(c=>debuts[year].includes(c.name));
  }
- $('view').hidden=!teamCode;
- $('tenure').setAttribute('aria-pressed',!career);
- $('career').setAttribute('aria-pressed',career);
+ $('career').disabled=$('tenure').disabled=!teamCode;
+ $('tenure').setAttribute('aria-pressed',!!teamCode&&!career);
+ $('career').setAttribute('aria-pressed',!teamCode||career);
  if(initializeTeam){
   swatches.clear();chosen=teamCode?series.map(c=>c.name):[];initializeTeam=false;
  }
@@ -226,8 +313,6 @@ function render(){
  const mode=$('scope').value;
  shown=series.filter(c=>mode==='picked'?chosen.includes(c.name):mode==='active'?active.has(c.name):true);
  if(!shown.length){$('scope').value='all';shown=series}
- const visible=chosen.filter(n=>shown.some(c=>c.name===n));
- $('chips').innerHTML=visible.map(n=>'<button title="Remove highlight" data-name="'+n+'"><i style="background:'+swatches.get(n)+'"></i>'+n+' <b>×</b></button>').join('');
  $('showTeam').hidden=!teamCode||chosen.length===series.length&&mode==='all';
  $('subtitle').textContent=teamCode?franchises[teamCode]+' / '+teamMode()+' since 2000, regular season including overtime':shown.length+' NFL head coach'+(shown.length===1?'':'es')+' active in 2000 or later, regular season including overtime';
  if(debuts[mode]&&(!chosen.every(n=>debuts[mode].includes(n))||chosen.length!==series.filter(c=>debuts[mode].includes(c.name)).length))$('scope').value='all';
@@ -238,8 +323,8 @@ function render(){
  draw();
 }
 function graphic(W,H,save){
- const legend=!!teamCode&&W>=800&&shown.some(c=>chosen.includes(c.name));
- const small=W<710,L=small?44:77,R=legend?(save?328:264):small?13:28,T=save?146:39,B=H-(save?110:62),PW=W-L-R,PH=B-T;
+ const legend=save&&!!teamCode&&shown.some(c=>chosen.includes(c.name));
+ const small=W<710,L=small?44:77,R=legend?328:small?13:28,T=save?146:39,B=H-(save?110:62),PW=W-L-R,PH=B-T;
  const biggest=Math.max(...shown.map(c=>c.total/60));
  const xmin=zoom?.[0]??0, xmax=zoom?.[1]??Math.ceil(biggest/niceStep(biggest/12))*niceStep(biggest/12);
  const span=xmax-xmin,step=niceStep(span/Math.max(2,Math.min(12,Math.floor(PW/78))));
@@ -318,7 +403,7 @@ function graphic(W,H,save){
    label(start+22,row,e.name,fs,ink,550);
    label(W-9,row,pct(e.p.y),fs,e.col,700,'end');
   });
- }else if(!small||save){
+ }else if(save||(!teamCode&&!small)){
   const boxes=[],font=save?18:W<1000?12:14;
   for(const e of ends.sort((a,b)=>a.Y-b.Y)){
    const s=e.name+'  '+pct(e.p.y),width=s.length*font*.55+12;
@@ -342,17 +427,31 @@ function graphic(W,H,save){
  }
  return svg+'</svg>'
 }
+function renderList(){
+ const rows=shown.map(c=>{
+  const p=zoom?c.points.findLast(v=>v.x>=zoom[0]&&v.x<=zoom[1]):c.points.at(-1);
+  return {name:c.name,value:p?.y,selected:swatches.has(c.name)};
+ }).sort((a,b)=>Number(b.selected)-Number(a.selected)||(b.value??-1)-(a.value??-1)||a.name.localeCompare(b.name));
+ const el=$('chips'),scope=teamCode+'-'+$('scope').value+'-'+career;
+ const top=el.dataset.scope===scope?el.scrollTop:0;
+ el.dataset.scope=scope;
+ el.replaceChildren(...rows.map(({name,value,selected},i)=>{
+  const btn=document.createElement('button'),line=document.createElement('i'),v=document.createElement('b');
+  btn.dataset.name=name;
+  btn.setAttribute('aria-pressed',selected);
+  btn.title=(selected?'Remove highlight for ':'Highlight ')+name;
+  btn.style.setProperty('--swatch',swatches.get(name)||'#91aab3');
+  if(i&&!selected&&rows[i-1].selected)btn.classList.add('firstOther');
+  v.textContent=value===undefined?'—':pct(value);
+  btn.append(line,name,v);return btn;
+ }));
+ el.scrollTop=top;
+}
 function draw(){
  const box=$('plot');$('tip').hidden=true;box.querySelector('svg')?.remove();
  const w=box.clientWidth;
- if(teamCode&&w<800){
-  for(const chip of $('chips').querySelectorAll('button')){
-   const c=shown.find(c=>c.name===chip.dataset.name);
-   const p=c?.points.filter(p=>!zoom||p.x>=zoom[0]&&p.x<=zoom[1]).at(-1);
-   if(p)chip.querySelector('b').textContent=pct(p.y)+' ×';
-  }
- }
- box.insertAdjacentHTML('afterbegin',graphic(w,Math.round(w<710?395:Math.max(430,Math.min(innerHeight*.60,w*.50,750))),false));
+ renderList();
+ box.insertAdjacentHTML('afterbegin',graphic(w,Math.round(innerWidth<=900?Math.min(470,Math.max(330,innerHeight*.43)):Math.max(410,Math.min(innerHeight-304,750))),false));
 }
 function toggle(n,remove=true){
  $('msg').textContent='';
@@ -362,7 +461,14 @@ function toggle(n,remove=true){
  if($('scope').value==='active'&&!active.has(n)&&chosen.includes(n))$('scope').value='all';
  render();
 }
-$('chips').onclick=e=>{const n=e.target.closest('button')?.dataset.name;if(n)toggle(n)};
+$('chips').onclick=e=>{
+ const n=e.target.closest('button')?.dataset.name;
+ if(!n)return;
+ toggle(n);
+ const rows=$('chips');
+ if(chosen.includes(n))rows.scrollTop=0;
+ if(e.detail===0)[...rows.children].find(b=>b.dataset.name===n)?.focus();
+};
 function debutYear(){
  return Object.keys(debuts).find(year=>chosen.length===debuts[year].length&&debuts[year].every(n=>chosen.includes(n)));
 }
