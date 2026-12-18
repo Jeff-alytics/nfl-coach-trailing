@@ -1,0 +1,15 @@
+season,team,first_game,last_game,original_coach,corrected_coach,games,change,source
+2000,ARI,2000-10-29,2000-11-05,Vince Tobin,Dave McGinnis,2,Assignment,https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2026/2026-Record-and-Fact-Book.pdf
+2000,DET,2000-10-29,2000-11-05,Gary Moeller,Bobby Ross,2,Assignment,https://static.www.nfl.com/league/apps/league-site/media-guides/2025/DET.pdf#page=398
+2000,WAS,2000-09-24,2000-12-03,Terry Robiskie,Norv Turner,10,Assignment,https://www.washingtonpost.com/archive/politics/2000/12/05/redskins-change-coaches-hoping-to-still-make-playoffs/553f1e9d-7ffb-456c-9b62-581b56fe87d2/
+2007,ATL,2007-12-10,2007-12-10,Emmitt Thomas,Bobby Petrino,1,Assignment,https://www.atlantafalcons.com/news/assistant-head-coach-thomas-contract-not-renewed-4960104
+2015,MIA,2015-10-18,2016-01-03,Joe Philbin,Dan Campbell,12,Assignment,https://www.nfl.com/news/miami-dolphins-fire-coach-joe-philbin-0ap3000000550401
+2015,TEN,2015-11-08,2016-01-03,Ken Whisenhunt,Mike Mularkey,9,Assignment,https://www.tennesseetitans.com/news/whisenhunt-relieved-of-duties-as-titans-head-coach-16212335
+2016,LA,2016-12-15,2017-01-01,Jeff Fisher,John Fassel,3,Assignment,https://www.therams.com/news/mcvay-finalizes-coaching-staff-18547912
+2019,CAR,2019-12-08,2019-12-29,Ron Rivera,Perry Fewell,4,Assignment,https://www.panthers.com/news/panthers-part-ways-with-head-coach-ron-rivera
+2022,DEN,2023-01-01,2023-01-08,Jay Rosburg,Jerry Rosburg,2,Name spelling,https://www.denverbroncos.com/news/broncos-name-jerry-rosburg-as-interim-head-coach
+2024,NYJ,2024-10-14,2025-01-05,Robert Saleh,Jeff Ulbrich,12,Assignment,https://www.newyorkjets.com/news/jeff-ulbrich-interim-jets-interim-head-coach-10-08-2024
+2024,NO,2024-11-10,2025-01-05,Dennis Allen,Darren Rizzi,8,Assignment,https://www.neworleanssaints.com/news/dennis-allen-saints-head-coach-relieved-of-duties-darren-rizzi-interim-head-coach-november-4-2024
+2024,CHI,2024-12-08,2025-01-05,Matt Eberflus,Thomas Brown,5,Assignment,https://www.chicagobears.com/news/bears-relieve-eberflus-of-duties-elevate-brown-interim-head-coach
+2025,TEN,2025-10-19,2026-01-04,Brian Callahan,Mike McCoy,11,Assignment,https://www.tennesseetitans.com/news/interim-coach-mike-mccoy-extends-plenty-of-thank-yous-after-titans-wrap-up-2025-season
+2025,NYG,2025-11-16,2026-01-04,Brian Daboll,Mike Kafka,7,Assignment,https://www.giants.com/news/brian-daboll-relieved-of-duties-mike-kafka-to-serve-as-giants-interim-head-coach
