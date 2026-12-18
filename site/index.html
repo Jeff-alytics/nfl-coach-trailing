@@ -33,8 +33,11 @@
 #zoomHint:empty{display:none}
 @media(max-width:710px){#zoom{gap:5px}#zoom input{font-size:16px;width:73px}#zoom button{padding:7px 9px}#zoom label{font-size:13px}#pick,#scope{font-size:14px;padding-inline:9px}}
 @media(max-width:375px){#zoom label{width:100%}}
+#copyPNG{min-width:94px}
+#copyPNG.copied{background:#e5f3eb;color:#145847;border-color:#78ae91}
+@media(max-width:460px){.actions button{font-size:13px;padding-inline:8px}#copyPNG{min-width:81px}}
 </style>
-<main><nav><div class="brand"><svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="4" fill="#153d48"/><path d="M6 5v5m6-5v3m6-3v5m6-5v3m6-3v5M6 19v-5m6 5v-3m6 3v-5m6 5v-3m6 3v-5" stroke="#f8f8f4" stroke-width="1.6"/></svg>NFL HEAD COACHES</div><div class="actions"><span id="status" role="status">Loading updates…</span><button id="check">Refresh</button><button id="csv">CSV</button><button id="png">Save chart</button></div></nav>
+<main><nav><div class="brand"><svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" rx="4" fill="#153d48"/><path d="M6 5v5m6-5v3m6-3v5m6-5v3m6-3v5M6 19v-5m6 5v-3m6 3v-5m6 5v-3m6 3v-5" stroke="#f8f8f4" stroke-width="1.6"/></svg>NFL HEAD COACHES</div><div class="actions"><span id="status" role="status">Loading updates…</span><button id="check">Refresh</button><button id="csv">CSV</button><button id="copyPNG" aria-live="polite">Copy PNG</button><button id="png">Save chart</button></div></nav>
 <div class="row"><div><h1>Share of game time trailing</h1><p id="subtitle"></p></div><div id="cutoff"></div></div>
 <div class="tools">
 <div class="choices"><div id="picker">
@@ -352,10 +355,39 @@ $('plot').onpointerleave=()=>{$('tip').hidden=true;$('pin')?.remove()};
 
 window.addEventListener('resize',render);
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function chartPNG(){
+ const image=new Image();
+ const url=URL.createObjectURL(new Blob([graphic(1600,920,true)],{type:'image/svg+xml;charset=utf-8'}));
+ try{
+  image.src=url;
+  await image.decode();
+  const canvas=document.createElement('canvas');
+  canvas.width=3200;canvas.height=1840;
+  canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG unavailable')),'image/png'));
+ }finally{URL.revokeObjectURL(url)}
+}
 $('png').onclick=async()=>{
- const im=new Image();im.src=URL.createObjectURL(new Blob([graphic(1600,920,true)],{type:'image/svg+xml;charset=utf-8'}));await im.decode();
- const canvas=document.createElement('canvas');canvas.width=3200;canvas.height=1840;canvas.getContext('2d').drawImage(im,0,0,3200,1840);URL.revokeObjectURL(im.src);
- canvas.toBlob(b=>download(b,'nfl-time-trailing-'+latest+'.png'))
+ $('msg').textContent='';
+ try{download(await chartPNG(),'nfl-time-trailing-'+latest+'.png')}
+ catch{$('msg').textContent='Could not save the chart. Please try again.'}
+};
+let copyTimer;
+$('copyPNG').onclick=async()=>{
+ const btn=$('copyPNG');
+ clearTimeout(copyTimer);
+ btn.classList.remove('copied');btn.textContent='Copying…';btn.disabled=true;
+ $('msg').textContent='';
+ try{
+  if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('Clipboard unavailable');
+  // Hand the browser the PNG promise while the click still grants clipboard access.
+  await navigator.clipboard.write([new ClipboardItem({'image/png':chartPNG()})]);
+  btn.classList.add('copied');btn.textContent='Copied!';
+  copyTimer=setTimeout(()=>{btn.textContent='Copy PNG';btn.classList.remove('copied')},2200);
+ }catch{
+  btn.textContent='Copy PNG';
+  $('msg').textContent='Could not copy the PNG. Allow clipboard access in your browser or use Save chart.';
+ }finally{btn.disabled=false}
 };
 $('csv').onclick=()=>{
  let out=['coach,game_number,date,team,opponent,game_seconds,game_seconds_trailing,cumulative_minutes,cumulative_seconds_trailing,cumulative_pct_trailing,status'];
