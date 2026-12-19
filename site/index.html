@@ -303,7 +303,7 @@ select{appearance:none;padding-right:31px;background-position:right 10px center;
 #chips button[aria-pressed=true]{font-weight:660;color:#132f3c}
 #chips i{width:9px;height:9px;border-radius:50%;background:var(--swatch)}
 #chips button[aria-pressed=false] i{background:transparent;border:1.5px solid #adc0cd}
-#chips b{font-size:13px;font-weight:700;color:var(--swatch);font-variant-numeric:tabular-nums;text-align:right;position:relative;padding-bottom:5px}
+#chips b{font-size:13px;font-weight:700;color:var(--label-color,var(--swatch));font-variant-numeric:tabular-nums;text-align:right;position:relative;padding-bottom:5px}
 #chips b:before,#chips b:after{content:'';height:3px;position:absolute;bottom:0;left:0;background:#e8eef2;border-radius:2px;width:100%}
 #chips b:after{width:var(--share);background:var(--swatch)}
 #chips button[aria-pressed=false] b{color:#314b62;font-weight:600}
@@ -458,6 +458,10 @@ select{appearance:none;padding-right:31px;background-position:right 10px center;
 <script>
 'use strict';
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US'),pct=n=>n.toFixed(1)+'%',date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+// Preserve palette slots in shared URLs, including links created before the gold highlight.
+const saintsGold='#D3BC8D',deepGold='#755722';
+const highlightColor=name=>name==='Kellen Moore'&&swatches.has(name)?saintsGold:swatches.get(name);
+const labelColor=color=>color===saintsGold?deepGold:color;
 const colors=['#047d75','#245abd','#d35415','#8d42ad','#172e45','#cb304e','#738119','#087d9e','#a02868','#636f2a','#164b92','#79503d','#00857d','#753190','#b24358','#336172'];
 const franchises={ARI:'Arizona Cardinals',ATL:'Atlanta Falcons',BAL:'Baltimore Ravens',BUF:'Buffalo Bills',CAR:'Carolina Panthers',CHI:'Chicago Bears',CIN:'Cincinnati Bengals',CLE:'Cleveland Browns',DAL:'Dallas Cowboys',DEN:'Denver Broncos',DET:'Detroit Lions',GB:'Green Bay Packers',HOU:'Houston Texans',IND:'Indianapolis Colts',JAX:'Jacksonville Jaguars',KC:'Kansas City Chiefs',LV:'Las Vegas Raiders',LAC:'Los Angeles Chargers',LA:'Los Angeles Rams',MIA:'Miami Dolphins',MIN:'Minnesota Vikings',NE:'New England Patriots',NO:'New Orleans Saints',NYG:'New York Giants',NYJ:'New York Jets',PHI:'Philadelphia Eagles',PIT:'Pittsburgh Steelers',SF:'San Francisco 49ers',SEA:'Seattle Seahawks',TB:'Tampa Bay Buccaneers',TEN:'Tennessee Titans',WAS:'Washington Commanders'};
 const franchise=t=>({OAK:'LV',SD:'LAC',STL:'LA'}[t]||t);
@@ -822,7 +826,7 @@ function graphic(W,H,save){
  }
  if(!save)traces.clear();
  for(const c of [...shown].sort((a,b)=>chosen.indexOf(a.name)-chosen.indexOf(b.name))){
-  const hi=chosen.includes(c.name),col=hi?swatches.get(c.name):(highlighted?'#acbfd0':'#557f9d');
+  const hi=chosen.includes(c.name),col=hi?highlightColor(c.name):(highlighted?'#acbfd0':'#557f9d');
   if(c.points.at(-1).x<xmin||c.points[0].x>xmax)continue;
   const arr=c.points.filter(p=>p.x>=xmin&&p.x<=xmax);
   let path='';
@@ -840,7 +844,9 @@ function graphic(W,H,save){
    if(p.x>xmax)break;
    if(!save&&p.x>=xmin)pts.push({X,Y,c,p,hi});
   }
-  svg+='<path clip-path="url(#windowClip)" d="'+path+'" stroke="'+col+'" fill="none" stroke-opacity="'+(hi?1:highlighted?.51:.49)+'" stroke-width="'+(hi?(small?2.25:save?4.1:3.3):small?1.1:save?2.6:1.9)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const lineWidth=hi?(small?2.25:save?4.1:3.3):small?1.1:save?2.6:1.9;
+  if(col===saintsGold)svg+='<path clip-path="url(#windowClip)" d="'+path+'" stroke="'+deepGold+'" fill="none" stroke-width="'+(lineWidth+1.5)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  svg+='<path clip-path="url(#windowClip)" d="'+path+'" stroke="'+col+'" fill="none" stroke-opacity="'+(hi?1:highlighted?.51:.49)+'" stroke-width="'+lineWidth+'" stroke-linecap="round" stroke-linejoin="round"/>';
   if(!save)traces.set(c.name,path);
   if(!arr.length)continue;
   const p=arr.at(-1),X=x(p.x),Y=y(p.y);
@@ -864,7 +870,7 @@ function graphic(W,H,save){
    line(start,row-fs*.30,start+14,row-fs*.30,e.col,4);
    label(start+22,row,e.name,fs,ink,550);
    label(W-119,row,String(e.games),fs,muted,550,'end');
-   label(W-26,row,pct(e.p.y),fs,e.col,700,'end');
+   label(W-26,row,pct(e.p.y),fs,labelColor(e.col),700,'end');
   });
  }
  const tags=placeLabels(ends.filter(e=>!edge.has(e.name)),strokes,L,T,L+PW,B,save);
@@ -873,12 +879,12 @@ function graphic(W,H,save){
   svg+='<g id="coachLabels">';
   for(const {e,ax,ay} of tags){
    line(e.X,e.Y,ax,ay,'white',3);
-   line(e.X,e.Y,ax,ay,e.col,save?1.6:1.2);
+   line(e.X,e.Y,ax,ay,labelColor(e.col),save?1.6:1.2);
   }
   for(const e of ends)svg+='<circle cx="'+e.X+'" cy="'+e.Y+'" r="'+(small?3.5:4.5)+'" fill="'+e.col+'" stroke="white" stroke-width="1.3"/>';
   for(const {e,l,r,t,b,text,font,anchor} of tags){
    const idx=chosen.indexOf(e.name);
-   label((l+r)/2,(t+b)/2+font*.34,text,font,e.col,700,anchor||'middle','data-coach="'+idx+'" stroke="white" stroke-width="'+(save?6:4)+'" paint-order="stroke" stroke-linejoin="round"');
+   label((l+r)/2,(t+b)/2+font*.34,text,font,labelColor(e.col),700,anchor||'middle','data-coach="'+idx+'" stroke="white" stroke-width="'+(save?6:4)+'" paint-order="stroke" stroke-linejoin="round"');
   }
   svg+='</g>';
  }
@@ -905,7 +911,9 @@ function renderList(){
   btn.dataset.name=name;
   btn.setAttribute('aria-pressed',selected);
   btn.title=(selected?'Remove highlight for ':'Highlight ')+name;
-  btn.style.setProperty('--swatch',swatches.get(name)||'#86a5bd');
+  const color=highlightColor(name)||'#86a5bd';
+  btn.style.setProperty('--swatch',color);
+  btn.style.setProperty('--label-color',labelColor(color));
   if(!sortKey&&i&&!selected&&rows[i-1].selected)btn.classList.add('firstOther');
   btn.style.setProperty('--share',(value||0)+'%');
   v.textContent=value===undefined?'—':pct(value);
@@ -938,9 +946,9 @@ function spotlight(name){
  const btn=[...$('chips').children].find(b=>b.dataset.name===name);
  btn?.classList.add('focused');
  const svg=$('plot').querySelector('svg');
- const col=swatches.get(name)||'#008875';
+ const col=highlightColor(name)||'#008875';
  const tags=svg.querySelector('#coachLabels');
-  (tags||svg).insertAdjacentHTML(tags?'beforebegin':'beforeend','<g id="trace" clip-path="url(#windowClip)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="white" stroke-opacity=".9" stroke-width="6.5" d="'+path+'"/><path stroke="'+col+'" stroke-width="3.5" d="'+path+'"/></g>');
+  (tags||svg).insertAdjacentHTML(tags?'beforebegin':'beforeend','<g id="trace" clip-path="url(#windowClip)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="'+(col===saintsGold?deepGold:'white')+'" stroke-opacity=".9" stroke-width="'+(col===saintsGold?5:6.5)+'" d="'+path+'"/><path stroke="'+col+'" stroke-width="3.5" d="'+path+'"/></g>');
 }
 for(const evt of ['pointerover','focusin'])$('chips').addEventListener(evt,e=>spotlight(e.target.closest('button')?.dataset.name||null));
 for(const evt of ['pointerleave','focusout'])$('chips').addEventListener(evt,()=>spotlight(null));
@@ -1012,7 +1020,7 @@ function syncPicker(){
  for(const input of $('names').querySelectorAll('input')){
   input.checked=swatches.has(input.value);
   input.disabled=!input.checked&&chosen.length>=maxPicks();
-  input.style.setProperty('--swatch',swatches.get(input.value)||'#153d48');
+  input.style.setProperty('--swatch',highlightColor(input.value)||'#153d48');
  }
 }
 function filterNames(){
@@ -1086,7 +1094,7 @@ plot.onpointermove=e=>{
  spotlight(m?.c.name||null);
  if(!m)return;
  const {X,Y,c,p}=m;
- $('plot').querySelector('svg').insertAdjacentHTML('beforeend','<circle id="pin" cx="'+X+'" cy="'+Y+'" r="5" fill="'+(swatches.get(c.name)||'#008875')+'" stroke="white" stroke-width="2"/>');
+ $('plot').querySelector('svg').insertAdjacentHTML('beforeend','<circle id="pin" cx="'+X+'" cy="'+Y+'" r="5" fill="'+(highlightColor(c.name)||'#008875')+'" stroke="white" stroke-width="2"/>');
  tip.innerHTML='<strong>'+c.name+' &nbsp; <span>'+p.y.toFixed(2)+'%</span></strong><br>'+fmt(p.x)+' minutes coached since 2000<br>'+fmt(p.behind/60)+' minutes trailing<small>Game '+p.num+' &nbsp; '+p.team+' vs '+p.opp+'<br>'+date(p.day)+(p.live?' (in progress)':'')+'</small>';
  tip.style.left=Math.max(0,Math.min($('plot').clientWidth-tip.offsetWidth,X+tip.offsetWidth+20>$('plot').clientWidth?X-tip.offsetWidth-14:X+14))+'px';tip.style.top=Math.max(0,Math.min($('plot').clientHeight-tip.offsetHeight,Y-64))+'px';
 };
