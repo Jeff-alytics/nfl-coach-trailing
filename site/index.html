@@ -466,7 +466,9 @@ const params=new URLSearchParams(location.search);
 const publicPage='https://jeff-alytics.github.io/nfl-coach-trailing/';
 const slug=name=>name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 let initialView=true,shareLink=publicPage,linkTimer;
-function defaultSelection(scope){
+function defaultSelection(scope,hasView){
+ // Only the unfiltered landing page gets the featured coach.
+ if(!teamCode&&scope==='all'&&!hasView)return ['Kellen Moore'];
  if(Object.hasOwn(debuts,scope))return debuts[scope].filter(n=>series.some(c=>c.name===n));
  return teamCode?series.map(c=>c.name):[];
 }
@@ -495,7 +497,7 @@ function restoreFilters(){
  $('scope').value=option?.value||'all';
  const known=new Map(series.map(c=>[slug(c.name),c.name]));
  const raw=params.get('coaches');
- if(raw===null)chosen=defaultSelection($('scope').value);
+ if(raw===null)chosen=defaultSelection($('scope').value,params.has('sort')||params.has('to'));
  else{
   const names=raw.split(',').map(s=>known.get(slug(s))).filter(Boolean);
   chosen=[...new Set(names)].slice(0,maxPicks());
@@ -513,7 +515,7 @@ function syncLink(){
  if(career)query.set('view','career');
  if(scope!=='all')query.set('scope',scope);
  if(sortKey){query.set('sort',sortKey);query.set('dir',ascending?'asc':'desc')}
- const standard=defaultSelection(scope);
+ const standard=defaultSelection(scope,sortKey||zoom);
  if(chosen.length!==standard.length||chosen.some((n,i)=>n!==standard[i])){
   query.set('coaches',chosen.map(slug).join(',')||'none');
  }
