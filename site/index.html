@@ -645,7 +645,6 @@ function aggregate(){
  setTeamSeries();
  if(initialView){restoreFilters();initialView=false}
  latest=games.map(r=>r[0]).sort().at(-1);
- $('through').textContent='Through '+date(latest);
  render();
 }
 function render(){
@@ -1164,22 +1163,27 @@ $('csv').onclick=()=>{
  for(const c of shown)for(const p of c.points)if(!zoom||(p.x>=zoom[0]&&p.x<=zoom[1]))out.push([c.name,p.num,p.day,p.team,p.opp,p.sec,p.gameSeconds,p.x.toFixed(4),p.metricSeconds,p.y.toFixed(4),p.live?'live':'final'].join(','));
  download(new Blob([out.join('\r\n')],{type:'text/csv'}),fileBase()+'.csv')
 };
+const checkTime=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+$('through').textContent='Checking for updates…';
 async function refresh(){
  if(busy)return;
  busy=true;$('check').disabled=true;
  try{
   const r=await fetch('live.json?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw Error('Unavailable');
-  const fresh=await r.json();
-  if(!fresh||typeof fresh!=='object'||Array.isArray(fresh))throw Error('No data');
+  const payload=await r.json();
+  if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('No data');
+  const {_check,...fresh}=payload;
+  const stamp=Date.parse(_check?.at);
+  $('through').textContent=Number.isFinite(stamp)?'As of '+checkTime.format(stamp)+(_check.issues?' (partial)':''):'Last check unavailable';
   if(JSON.stringify(fresh)!==JSON.stringify(feed)){feed=fresh;aggregate()}
   const live=Object.values(feed).filter(v=>!v.final).length;
   const end=Object.keys(feed).length===data.schedule.length&&!live;
-  const stamp=Object.values(feed).map(v=>v.asOf).filter(Boolean).sort().at(-1);
-  const dt=stamp?new Date(stamp).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
-  $('status').className=live&&Date.now()-Date.parse(stamp)>2400000?'warn':'';
-  $('status').textContent=end?'Regular season complete':live?live+' in progress, as of '+dt:'Game days / 15-minute checks';
+  const stale=live&&(!Number.isFinite(stamp)||Date.now()-stamp>2400000);
+  $('status').className=stale||_check?.issues?'warn':'';
+  $('status').textContent=stale?'Live updates delayed':_check?.issues?'Some games could not be updated':end?'Regular season complete':live?live+' in progress':'Game days / 15-minute checks';
  }catch{
+  if($('through').textContent==='Checking for updates…')$('through').textContent='Last check unavailable';
   $('status').className='warn';$('status').textContent='Updates unavailable, last valid data shown';
  }finally{busy=false;$('check').disabled=false}
 }

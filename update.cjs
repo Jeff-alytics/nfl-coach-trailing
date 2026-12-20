@@ -44,10 +44,12 @@ async function update(){
   const next=rows.find(r=>!feed[r[6]]?.final);
   if(next)weeks.add(next[1]);
  }
- let changed=0,issues=0;
+ let changed=0,issues=0,checked=false;
  for(const week of weeks){
   try{
    const board=await get('scoreboard?dates=2026&seasontype=2&week='+week);
+   if(!Array.isArray(board.events)||!board.events.length)throw Error('No scoreboard events');
+   checked=true;
    console.log('Week',week,'events',board.events.length);
    for(const row of rows.filter(r=>r[1]===week&&!feed[r[6]]?.final)){
     const id=row[6],event=board.events.find(e=>String(e.id)===id);
@@ -62,7 +64,12 @@ async function update(){
   }catch(err){issues++;console.warn(err.message)}
  }
  console.log('Changed games',changed,'issues',issues);
- if(changed)fs.writeFileSync(file,JSON.stringify(feed,null,2)+'\n');
+ // Publish the poll time even when no game clock moved. Keep the previous
+ // timestamp if ESPN returned no usable scoreboard.
+ if(checked){
+  feed._check={at:new Date().toISOString(),issues};
+  fs.writeFileSync(file,JSON.stringify(feed,null,2)+'\n');
+ }
  if(issues)console.warn('::warning::Some ESPN requests failed. Previously validated results were retained.');
 }
 if(require.main===module)update().catch(err=>{console.error(err);process.exitCode=1});
