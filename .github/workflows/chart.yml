@@ -26,6 +26,9 @@ jobs:
       publish: ${{ steps.state.outputs.publish }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          # A queued refresh may have been requested before the preceding run saved its data.
+          ref: main
       - name: Check the remaining 2026 regular season
         run: |
           if [ "$(date -u +%Y%m%d)" -le 20270115 ]; then
