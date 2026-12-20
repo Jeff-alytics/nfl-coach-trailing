@@ -236,7 +236,13 @@ nav button:hover:not(:disabled){background-color:#ffffff1a;border-color:#ffffff7
 #copyPNG{min-width:112px}#copyLink{min-width:105px}
 .row{padding:23px 0 58px}
 h1{margin:0 0 13px -1px;font:italic 800 clamp(44px,4.35vw,75px)/1.02 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.016em}
-h1 em{color:var(--mint)}
+#metricControl{display:inline-flex;align-items:center;gap:.15em;position:relative;color:var(--mint);white-space:nowrap;vertical-align:baseline}
+#metricControl:after{content:"";position:absolute;bottom:-.045em;left:0;right:0;height:2px;background:currentColor;opacity:.52}
+#metricControl svg{width:.4em;height:.4em;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#metricControl:hover{color:#a1ffe8}
+#metricControl:focus-within{outline:2px solid var(--mint);outline-offset:4px;border-radius:3px}
+#metric{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;padding:0;font:600 16px Inter,Arial,sans-serif;color:#102c48;text-transform:none;letter-spacing:normal}
+@media(max-width:560px){.hero h1{font-size:7.7vw;margin-bottom:9px}}
 .info{gap:17px;color:#ccdae7;font-size:clamp(13px,1.04vw,16px);font-weight:430;line-height:1.45}
 #subtitle{margin:0}
 #cutoff{display:flex;align-items:center;gap:8px;font-size:12px;color:#dae6f0;font-weight:550;white-space:nowrap;padding-left:17px;border-left:1px solid #8298ab70}
@@ -410,7 +416,7 @@ select{appearance:none;padding-right:31px;background-position:right 10px center;
 <div class="hero"><div class="mast"><nav><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 56 40">
 <g fill="#58efc7"><path d="M2 27h11l-2 4H0zM8 18h10l-3 4H5zM18 9h9l-5 4h-7z"/></g>
 <g transform="rotate(-32 33 20)"><path d="M9 20Q16 6 33 6T57 20Q50 34 33 34T9 20" fill="#58efc7"/><path d="M17 10Q24 20 17 30M49 10Q42 20 49 30" fill="none" stroke="#0a223a" stroke-width="3"/><path d="M25 20h16m-13-3v6m5-6v6m5-6v6" stroke="#0a223a" stroke-width="2" stroke-linecap="round"/></g></svg>NFL HEAD COACHES</div><div class="statusBox"><span id="status" role="status">Loading updates…</span><button id="check" aria-label="Refresh" title="Refresh"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5M5.5 8a7.6 7.6 0 0 1 14.3 2M18.5 16A7.6 7.6 0 0 1 4.2 14"/></svg></button></div><div class="actions"><button id="csv" aria-live="polite"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M3 14h18M10 4v16"/></svg><span>CSV</span></button><button id="copyLink" aria-live="polite"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a4.8 4.8 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1 1M14 10a4.8 4.8 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l1-1"/></svg><span>Copy link</span></button><button id="copyPNG" aria-live="polite"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16H3V3h12v1M8 18l4-4 3 3 2-2 3 3M16 11.6h.3"/></svg><span>Copy PNG</span></button><button id="png" aria-live="polite"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save chart</span></button></div></nav>
-<div class="row"><h1>Share of game time <em>trailing</em></h1><div class="info"><p id="subtitle"></p><div id="cutoff"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg><span id="through"></span></div></div></div>
+<div class="row"><h1>Share of game time <span id="metricControl"><span id="metricTitle" aria-hidden="true">trailing</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="metric" aria-label="Share of game time"><option value="trailing">Trailing</option><option value="leading">Leading</option></select></span></h1><div class="info"><p id="subtitle"></p><div id="cutoff"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg><span id="through"></span></div></div></div>
 </div></div>
 <main>
 <div class="tools">
@@ -446,7 +452,7 @@ select{appearance:none;padding-right:31px;background-position:right 10px center;
 <div id="legend"><div id="rankHead" role="group" aria-label="Sort coaches">
 <button data-sort="coach">Head coach</button>
 <button data-sort="games" title="Games coached with time data, independent of zoom">Games</button>
-<button data-sort="trailing">Trailing</button>
+<button id="shareSort" data-sort="trailing">Trailing</button>
 </div>
 <div id="chips"></div>
 <button id="showTeam" hidden>Highlight all</button></div>
@@ -476,7 +482,8 @@ function defaultSelection(scope,hasView){
  if(Object.hasOwn(debuts,scope))return debuts[scope].filter(n=>series.some(c=>c.name===n));
  return teamCode?series.map(c=>c.name):[];
 }
-const validSort=['games','coach','trailing'];
+let metric=params.get('metric')==='leading'?'leading':'trailing';
+const validSort=['games','coach',metric];
 let sortKey=validSort.includes(params.get('sort'))?params.get('sort'):'';
 let ascending=params.get('dir')==='asc'||(!params.has('dir')&&sortKey==='coach');
 function compareRows(a,b){
@@ -491,7 +498,7 @@ function compareRows(a,b){
 $('rankHead').onclick=e=>{
  const key=e.target.closest('[data-sort]')?.dataset.sort;
  if(!key)return;
- ascending=(sortKey||'trailing')===key?!ascending:key==='coach';
+ ascending=(sortKey||metric)===key?!ascending:key==='coach';
  sortKey=key;$('chips').scrollTop=0;
  renderList();syncLink();
 };
@@ -515,6 +522,7 @@ function restoreFilters(){
 }
 function syncLink(){
  const query=new URLSearchParams(),scope=$('scope').value;
+ if(metric==='leading')query.set('metric',metric);
  if(teamCode)query.set('team',teamCode);
  if(career)query.set('view','career');
  if(scope!=='all')query.set('scope',scope);
@@ -558,14 +566,14 @@ let career=!!teamCode&&params.get('view')==='career',league=[],pool=[],initializ
 $('team').value=teamCode;
 const teamMode=()=>career?'Full career':'Team tenure';
 const maxPicks=()=>teamCode?series.length:8;
-const fileBase=()=>'nfl-time-trailing-'+(teamCode?teamCode+'-'+(career?'career':'tenure')+'-':'')+latest;
+const fileBase=()=>'nfl-time-'+metric+'-'+(teamCode?teamCode+'-'+(career?'career':'tenure')+'-':'')+latest;
 function seriesFor(name,points){
- let total=0,behind=0;
+ let total=0,metricSeconds=0;
  const subset=points.map((p,i)=>{
-  total+=p.sec;behind+=p.trail;
-  return {...p,x:total/60,y:100*behind/total,behind,num:i+1};
+  total+=p.sec;metricSeconds+=p.gameSeconds;
+  return {...p,x:total/60,y:100*metricSeconds/total,metricSeconds,num:i+1};
  });
- return {name,points:subset,total,behind};
+ return {name,points:subset,total,metricSeconds};
 }
 function setTeamSeries(){
  pool=teamCode?league.filter(c=>c.points.some(p=>franchise(p.team)===teamCode)):league;
@@ -595,7 +603,8 @@ $('clearFilters').onclick=()=>{
  $('search').value='';$('team').value='';$('scope').value='all';
  chosen=[];swatches.clear();zoom=null;sortKey='';ascending=false;
  $('chips').scrollTop=0;
- selectTeam('');syncBounds();
+ teamCode='';career=false;metric='trailing';
+ aggregate();syncBounds();
 };
 $('tenure').onclick=()=>selectTeam(teamCode);
 $('career').onclick=()=>selectTeam(teamCode,true);
@@ -603,14 +612,27 @@ $('showTeam').onclick=()=>{chosen=series.map(c=>c.name);$('scope').value='all';$
 const active=new Set(data.schedule.filter(r=>r[1]===18).flatMap(r=>r.slice(4,6)));
 const debuts={2026:[],2025:[]};
 let chosen=[],zoom=null,axis=null,series=[],shown=[],feed={},latest='',hoverPoints=[],busy=false;
+$('metric').onchange=()=>{
+ metric=$('metric').value;
+ if(sortKey==='trailing'||sortKey==='leading')sortKey=metric;
+ $('msg').textContent='';
+ aggregate();
+};
 function aggregate(){
+ $('metric').value=metric;
+ $('metricTitle').textContent=metric;
+ document.title='Time spent '+metric+' | NFL head coaches';
+ $('shareSort').dataset.sort=metric;
+ $('shareSort').textContent=metric==='leading'?'Leading':'Trailing';
  const all=new Map(),games=data.games.concat(data.schedule.filter(r=>feed[r[6]]).map(r=>r.slice(0,6).concat(feed[r[6]].values)));
  for(const row of games){
   const [day,w,a,h,ac,hc,sec,at,ht,live]=row;
-  for(const [name,team,opp,behind] of [[ac,a,h,at],[hc,h,a,ht]]){
-   if(!all.has(name))all.set(name,{name,points:[],total:0,behind:0});
-   const c=all.get(name);c.total+=sec;c.behind+=behind;
-   c.points.push({x:c.total/60,y:100*c.behind/c.total,day,w,team,opp,live,behind:c.behind,sec,trail:behind,num:c.points.length+1});
+  // A team's time ahead equals its opponent's time behind. Tied seconds count only in the denominator.
+  const [awaySeconds,homeSeconds]=metric==='leading'?[ht,at]:[at,ht];
+  for(const [name,team,opp,gameSeconds] of [[ac,a,h,awaySeconds],[hc,h,a,homeSeconds]]){
+   if(!all.has(name))all.set(name,{name,points:[],total:0,metricSeconds:0});
+   const c=all.get(name);c.total+=sec;c.metricSeconds+=gameSeconds;
+   c.points.push({x:c.total/60,y:100*c.metricSeconds/c.total,day,w,team,opp,live,metricSeconds:c.metricSeconds,sec,gameSeconds,num:c.points.length+1});
   }
  }
  league=[...all.values()].sort((a,b)=>a.name.localeCompare(b.name));
@@ -786,12 +808,12 @@ function graphic(W,H,save){
  }
  const x=n=>L+(n-xmin)/span*PW,y=n=>B-n/100*PH,ink='#172f49',paper='#ffffff',muted='#536c80';
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
- let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative percentage of game time trailing by minutes coached since 2000" font-family="Inter,Segoe UI,Arial,sans-serif">'+(save?'<style>'+$('type').textContent+'</style>':'')+'<rect width="100%" height="100%" fill="'+paper+'"/>';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative percentage of game time '+metric+' by minutes coached since 2000" font-family="Inter,Segoe UI,Arial,sans-serif">'+(save?'<style>'+$('type').textContent+'</style>':'')+'<rect width="100%" height="100%" fill="'+paper+'"/>';
  function label(xx,yy,s,size=14,color=ink,weight=400,anchor='start',extra=''){svg+='<text x="'+xx+'" y="'+yy+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>'}
  function line(a,b,c,d,col,width=1){svg+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'" stroke-width="'+width+'" fill="none"/>'}
  if(save){
   svg+='<rect width="1600" height="124" fill="#0b223b"/><path d="M1400 0h55l-65 124h-55zM1475 0h120l-65 124h-120z" fill="#14364d"/><path d="M0 120H1600" stroke="#42dcb8" stroke-width="6"/>';
-  const headline=!teamCode&&debutYear()?'Time spent trailing by first-time head coaches in '+debutYear():'Share of game time trailing';
+  const headline=!teamCode&&debutYear()?'Time spent '+metric+' by first-time head coaches in '+debutYear():'Share of game time '+metric;
   label(32,61,headline.toUpperCase(),51,'#fff',800,'start','font-family="Barlow, Arial" font-style="italic"');
   label(34,96,$('subtitle').textContent,19,'#d1e4f1',450);
   label(W-33,96,$('cutoff').textContent,18,'#a0f8de',600,'end');
@@ -805,8 +827,8 @@ function graphic(W,H,save){
  }
  label(W-R,B+23,fmt(xmax),small?10.5:save?14:12,muted,500,'end');
  label(L+PW/2,B+49,'Minutes coached since 2000',small?12:save?16:13,ink,650,'middle');
- if(!small)label(0,0,'Game time trailing',save?16:13,ink,650,'middle','transform="translate(18 '+(T+PH/2)+') rotate(-90)"');
- else label(L,T-16,'Game time trailing',12,ink,650);
+ if(!small)label(0,0,'Game time '+metric,save?16:13,ink,650,'middle','transform="translate(18 '+(T+PH/2)+') rotate(-90)"');
+ else label(L,T-16,'Game time '+metric,12,ink,650);
  let ends=[],pts=[],strokes=[];
  svg+='<defs><clipPath id="windowClip"><rect x="'+L+'" y="'+(T-5)+'" width="'+PW+'" height="'+(PH+10)+'"/></clipPath></defs>';
  const highlighted=shown.some(c=>chosen.includes(c.name)&&c.points.at(-1).x>=xmin&&c.points[0].x<=xmax);
@@ -863,7 +885,7 @@ function graphic(W,H,save){
   const header=T+14;
   label(start,header,'HEAD COACH',save?14:11,muted,700);
   label(W-119,header,'GAMES',14,muted,700,'end');
-  label(W-26,header,'TRAILING',14,muted,700,'end');
+  label(W-26,header,metric.toUpperCase(),14,muted,700,'end');
   line(start,header+10,W-9,header+10,'#cbd4d3');
   ends.sort(compareRows).forEach((e,i)=>{
    const row=header+gap*(i+1)+5;
@@ -892,7 +914,7 @@ function graphic(W,H,save){
 }
 function renderList(){
  for(const btn of $('rankHead').querySelectorAll('button')){
-  const on=btn.dataset.sort===(sortKey||'trailing');
+  const on=btn.dataset.sort===(sortKey||metric);
   btn.classList.toggle('active',on);
   btn.classList.toggle('asc',on&&ascending);
   const title=btn.dataset.sort==='games'?'Games coached':btn.textContent;
@@ -921,7 +943,7 @@ function renderList(){
   label.className='coachName';label.textContent=name;
   count.className='games';count.textContent=String(games);
   count.title=games+' games with clock data in this view, including games outside the zoom range';
-  btn.setAttribute('aria-label',name+', '+games+' games'+(value==null?'':', '+pct(value)+' trailing'));
+  btn.setAttribute('aria-label',name+', '+games+' games'+(value==null?'':', '+pct(value)+' '+metric));
   btn.append(line,label,count,v);return btn;
  }));
  $('rankHead').style.setProperty('--scroll',(el.offsetWidth-el.clientWidth)+'px');
@@ -1095,7 +1117,7 @@ plot.onpointermove=e=>{
  if(!m)return;
  const {X,Y,c,p}=m;
  $('plot').querySelector('svg').insertAdjacentHTML('beforeend','<circle id="pin" cx="'+X+'" cy="'+Y+'" r="5" fill="'+(highlightColor(c.name)||'#008875')+'" stroke="white" stroke-width="2"/>');
- tip.innerHTML='<strong>'+c.name+' &nbsp; <span>'+p.y.toFixed(2)+'%</span></strong><br>'+fmt(p.x)+' minutes coached since 2000<br>'+fmt(p.behind/60)+' minutes trailing<small>Game '+p.num+' &nbsp; '+p.team+' vs '+p.opp+'<br>'+date(p.day)+(p.live?' (in progress)':'')+'</small>';
+ tip.innerHTML='<strong>'+c.name+' &nbsp; <span>'+p.y.toFixed(2)+'%</span></strong><br>'+fmt(p.x)+' minutes coached since 2000<br>'+fmt(p.metricSeconds/60)+' minutes '+metric+'<small>Game '+p.num+' &nbsp; '+p.team+' vs '+p.opp+'<br>'+date(p.day)+(p.live?' (in progress)':'')+'</small>';
  tip.style.left=Math.max(0,Math.min($('plot').clientWidth-tip.offsetWidth,X+tip.offsetWidth+20>$('plot').clientWidth?X-tip.offsetWidth-14:X+14))+'px';tip.style.top=Math.max(0,Math.min($('plot').clientHeight-tip.offsetHeight,Y-64))+'px';
 };
 $('plot').onpointerleave=()=>{press=null;spotlight(null);$('tip').hidden=true;$('pin')?.remove()};
@@ -1138,8 +1160,8 @@ $('copyPNG').onclick=async()=>{
  }finally{btn.disabled=false}
 };
 $('csv').onclick=()=>{
- let out=['coach,game_number,date,team,opponent,game_seconds,game_seconds_trailing,cumulative_minutes,cumulative_seconds_trailing,cumulative_pct_trailing,status'];
- for(const c of shown)for(const p of c.points)if(!zoom||(p.x>=zoom[0]&&p.x<=zoom[1]))out.push([c.name,p.num,p.day,p.team,p.opp,p.sec,p.trail,p.x.toFixed(4),p.behind,p.y.toFixed(4),p.live?'live':'final'].join(','));
+ let out=['coach,game_number,date,team,opponent,game_seconds,game_seconds_'+metric+',cumulative_minutes,cumulative_seconds_'+metric+',cumulative_pct_'+metric+',status'];
+ for(const c of shown)for(const p of c.points)if(!zoom||(p.x>=zoom[0]&&p.x<=zoom[1]))out.push([c.name,p.num,p.day,p.team,p.opp,p.sec,p.gameSeconds,p.x.toFixed(4),p.metricSeconds,p.y.toFixed(4),p.live?'live':'final'].join(','));
  download(new Blob([out.join('\r\n')],{type:'text/csv'}),fileBase()+'.csv')
 };
 async function refresh(){
