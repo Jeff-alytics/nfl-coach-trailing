@@ -20,5 +20,60 @@
     "source": "nflverse",
     "final": true,
     "asOf": "2026-12-20T15:48:59.459279+00:00"
+  },
+  "401873128": {
+    "values": [
+      9,
+      0,
+      0,
+      true
+    ],
+    "final": false,
+    "source": "ESPN",
+    "asOf": "2026-12-20T18:04:54.167Z"
+  },
+  "401873129": {
+    "values": [
+      43,
+      0,
+      0,
+      true
+    ],
+    "final": false,
+    "source": "ESPN",
+    "asOf": "2026-12-20T18:04:53.949Z"
+  },
+  "401873131": {
+    "values": [
+      14,
+      0,
+      0,
+      true
+    ],
+    "final": false,
+    "source": "ESPN",
+    "asOf": "2026-12-20T18:04:54.219Z"
+  },
+  "401873132": {
+    "values": [
+      51,
+      0,
+      0,
+      true
+    ],
+    "final": false,
+    "source": "ESPN",
+    "asOf": "2026-12-20T18:04:54.098Z"
+  },
+  "401873134": {
+    "values": [
+      12,
+      0,
+      0,
+      true
+    ],
+    "final": false,
+    "source": "ESPN",
+    "asOf": "2026-12-20T18:04:54.188Z"
   }
 }
