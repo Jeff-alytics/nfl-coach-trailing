@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      live_only:
+        description: Refresh ESPN only and publish only if the feed changes
+        type: boolean
+        default: false
   schedule:
     - cron: '7,22,37,52 0-5,16-23 * 1,12 0,1,2,4,5,6'
     - cron: '37 10 * 1,12 *'
@@ -27,7 +32,7 @@ jobs:
             node update.cjs
           fi
       - name: Reconcile with nflverse
-        if: github.event.schedule == '37 10 * 1,12 *' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '37 10 * 1,12 *' || (github.event_name == 'workflow_dispatch' && !inputs.live_only)
         run: |
           if [ "$(date -u +%Y%m%d)" -le 20270115 ]; then
             python3 reconcile.py
@@ -43,7 +48,7 @@ jobs:
             git commit -m 'Refresh NFL game-clock totals'
             git push
             echo "publish=true" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_NAME" != schedule ]; then
+          elif [ "$GITHUB_EVENT_NAME" != schedule ] && [ "${{ inputs.live_only }}" != true ]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-pages-artifact@v4
