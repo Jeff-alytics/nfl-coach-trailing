@@ -24,7 +24,8 @@ export default {
     }
     const result = await fetch(endpoint, {
       method: 'POST',
-      redirect: 'error',
+      // Do not forward authentication to redirected requests. Non-2xx responses fail below.
+      redirect: 'manual',
       headers: {
         'User-Agent': 'nfl-coach-trailing-scheduler',
         'Accept': 'application/vnd.github+json',
